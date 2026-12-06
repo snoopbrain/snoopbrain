@@ -1,0 +1,73 @@
+name: Command Center
+
+on:
+  repository_dispatch:
+    types: [create_issue, create_repo, update_portfolio]
+
+permissions:
+  contents: write
+
+jobs:
+  execute-command:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout snoopbrain
+        uses: actions/checkout@v4
+
+      - name: Create Issue
+        if: github.event.action == 'create_issue'
+        env:
+          GH_TOKEN: ${{ secrets.GH_ADMIN_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          REPO: ${{ github.event.client_payload.repo }}
+          PRIORITY: ${{ github.event.client_payload.priority }}
+          TITLE: ${{ github.event.client_payload.title }}
+          CHAT_ID: ${{ github.event.client_payload.chat_id }}
+        run: |
+          set -euo pipefail
+          [[ "$REPO" =~ ^[A-Za-z0-9._-]+$ && "$REPO" != "." && "$REPO" != ".." ]] || { echo "Invalid repository name"; exit 1; }
+          [[ -n "$PRIORITY" && -n "$TITLE" ]] || { echo "Priority and title are required"; exit 1; }
+          [[ "$CHAT_ID" =~ ^-?[0-9]+$ ]] || { echo "Invalid Telegram chat ID"; exit 1; }
+          URL=$(gh issue create --repo "snoopbrain/$REPO" --title "[$PRIORITY] $TITLE" --body "Creado desde Telegram Command Center.")
+          curl -fsS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d "chat_id=${CHAT_ID}" \
+            --data-urlencode "text=✅ Issue creado en snoopbrain/${REPO}: ${URL}"
+
+      - name: Create Repository
+        if: github.event.action == 'create_repo'
+        env:
+          GH_TOKEN: ${{ secrets.GH_ADMIN_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          REPO: ${{ github.event.client_payload.repo }}
+          VISIBILITY: ${{ github.event.client_payload.visibility }}
+          DESCRIPTION: ${{ github.event.client_payload.description }}
+          CHAT_ID: ${{ github.event.client_payload.chat_id }}
+        run: |
+          set -euo pipefail
+          [[ "$REPO" =~ ^[A-Za-z0-9._-]+$ && "$REPO" != "." && "$REPO" != ".." ]] || { echo "Invalid repository name"; exit 1; }
+          [[ "$VISIBILITY" == "public" || "$VISIBILITY" == "private" ]] || { echo "Visibility must be public or private"; exit 1; }
+          [[ "$CHAT_ID" =~ ^-?[0-9]+$ ]] || { echo "Invalid Telegram chat ID"; exit 1; }
+          gh repo create "snoopbrain/$REPO" "--$VISIBILITY" --description "$DESCRIPTION" --add-readme
+          curl -fsS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d "chat_id=${CHAT_ID}" \
+            --data-urlencode "text=✅ Repo (${VISIBILITY}) creado: https://github.com/snoopbrain/${REPO}"
+
+      - name: Sync Portfolio README
+        if: github.event.action == 'update_portfolio'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ github.event.client_payload.chat_id }}
+        run: |
+          set -euo pipefail
+          [[ "$CHAT_ID" =~ ^-?[0-9]+$ ]] || { echo "Invalid Telegram chat ID"; exit 1; }
+          python3 scripts/build_readme.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet README.md; then
+            git add README.md
+            git commit -m "docs: sync portfolio from Telegram"
+            git push
+          fi
+          curl -fsS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d "chat_id=${CHAT_ID}" \
+            --data-urlencode "text=✅ Portafolio snoopbrain/snoopbrain sincronizado."

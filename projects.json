@@ -1,0 +1,87 @@
+{
+  "author": "Andrés Yair Carvajal Bolívar",
+  "headline": "Systems & Computer Engineering | R&D in Cyber-Physical Systems, 3D Digital Twins & Applied AI",
+  "affiliation": "Universidad Nacional de Colombia (Sede Medellín) — Facultad de Minas",
+  "email": "ancarvajalb@unal.edu.co",
+  "doi": "10.25043/19098642.298",
+  "projects": [
+    {
+      "axis": "Movilidad & 3D",
+      "name": "PuertaControl / LumiRail",
+      "description": "Gemelo digital 3D (Estación Niquía) para sistema PSD Metro de Medellín, RAMS EN 50126, Matriz de Conesa (+60) y luz disuasiva 460 nm",
+      "stack": ["Next.js", "R3F", "Three.js", "TS"],
+      "links": [
+        { "label": "PuertaControl", "url": "https://puertacontrol.vercel.app/" },
+        { "label": "LumiRail", "url": "https://lumirail.vercel.app/" }
+      ]
+    },
+    {
+      "axis": "Movilidad & Datos",
+      "name": "ACCA Proptech",
+      "description": "Analítica inmobiliaria y visualización geoespacial interactiva",
+      "stack": ["Next.js", "TypeScript", "Vercel"],
+      "links": [
+        { "label": "Demo en Vivo", "url": "https://v0-prop-tech-data-science-landing.vercel.app/" }
+      ]
+    },
+    {
+      "axis": "Publicación I+D",
+      "name": "Evasión de Obstáculos en Embarcaciones Autónomas",
+      "description": "Artículo científico arbitrado de autoría propia junto a docente UNAL sobre fusión multisensorial (5 sensores), Filtro de Kalman lineal, modelo dinámico Fossen 3 GDL y validación IEEE 1012-2016",
+      "stack": ["Python", "Pygame", "NumPy"],
+      "links": [
+        { "label": "DOI: 10.25043/19098642.298", "url": "https://doi.org/10.25043/19098642.298" }
+      ]
+    },
+    {
+      "axis": "Sostenibilidad",
+      "name": "Vivero Cointanube",
+      "description": "Plataforma web y modelado 3D de infraestructura agrícola sostenible para 36 familias (Cabildo Indígena Cointanube, La Honda, Medellín)",
+      "stack": ["Web 3D", "Firebase"],
+      "links": [
+        { "label": "Demo en Vivo", "url": "https://semillero-cointanube.web.app/" }
+      ]
+    },
+    {
+      "axis": "EdTech",
+      "name": "Hanzi Imperial",
+      "description": "Plataforma interactiva para aprendizaje de chino mandarín, orden de trazos y pronunciación",
+      "stack": ["Next.js", "TypeScript", "Vercel"],
+      "links": [
+        { "label": "Demo en Vivo", "url": "https://hanziimperial.vercel.app/" }
+      ]
+    },
+    {
+      "axis": "EdTech",
+      "name": "Simulador Saber Pro",
+      "description": "Entorno visual de entrenamiento y analítica para pruebas de Estado en Colombia",
+      "stack": ["React", "Firebase"],
+      "links": [
+        { "label": "Demo en Vivo", "url": "https://saberpro-c6815.firebaseapp.com/" }
+      ]
+    },
+    {
+      "axis": "EdTech / Cognición",
+      "name": "PiMemory",
+      "description": "Sistema mnemotécnico de notas y recordatorios indexados sobre la secuencia decimal de pi",
+      "stack": ["JavaScript", "Firebase"],
+      "links": [
+        { "label": "Demo en Vivo", "url": "https://pimemory-a9f73.web.app/" }
+      ]
+    },
+    {
+      "axis": "Gestión Académica",
+      "name": "Homologaciones UNAL",
+      "description": "Automatización institucional para validación y trámite de solicitudes de homologación académica",
+      "stack": ["Python", "Web"],
+      "status": "Privado · Uso Institucional"
+    },
+    {
+      "axis": "Salud & I+D",
+      "name": "Grupo SALAMANDRA",
+      "description": "Portal oficial de investigación e innovación en medicina regenerativa",
+      "stack": ["Next.js", "TypeScript"],
+      "status": "En Planificación"
+    }
+  ]
+}
