@@ -58,7 +58,7 @@ Ingeniero de Sistemas e Informática (Universidad Nacional de Colombia, Sede Med
 | **EdTech** | **Simulador Saber Pro** | Entorno visual de entrenamiento y analítica para pruebas de Estado en Colombia | `React` `Firebase` | [Demo en Vivo](https://saberpro-c6815.firebaseapp.com/) |
 | **EdTech / Cognición** | **PiMemory** | Sistema mnemotécnico de notas y recordatorios indexados sobre la secuencia decimal de pi | `JavaScript` `Firebase` | [Demo en Vivo](https://pimemory-a9f73.web.app/) |
 | **Gestión Académica** | **Homologaciones UNAL** | Automatización institucional para validación y trámite de solicitudes de homologación académica | `Python` `Web` | *Privado · Uso Institucional* |
-| **Salud & I+D** | **Grupo SALAMANDRA** | Portal oficial de investigación e innovación en medicina regenerativa | `Next.js` `TypeScript` | *En Planificación* |
+| **Salud & I+D** | **Grupo SALAMANDRA** | Portal oficial de investigación e innovación en medicina regenerativa | `Next.js` `TypeScript` | [Demo en Vivo](https://pimemory-a9f73.web.app/) |
 
 ---
 
