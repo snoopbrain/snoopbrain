@@ -81,7 +81,11 @@
       "name": "Grupo SALAMANDRA",
       "description": "Portal oficial de investigación e innovación en medicina regenerativa",
       "stack": ["Next.js", "TypeScript"],
-      "status": "En Planificación"
+"links": [
+  { "label": "Demo en Vivo", "url": "https://salamandra-platform.vercel.app/" },
+]
+
+      "status": "fase 1"
     }
   ]
 }
