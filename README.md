@@ -50,7 +50,7 @@ Ingeniero de Sistemas e Informática (Universidad Nacional de Colombia, Sede Med
 
 | Eje | Proyecto / Publicación | Descripción Técnica | Stack Principal | Enlace / Publicación |
 | :--- | :--- | :--- | :--- | :--- |
-| **Movilidad & 3D** | **PuertaControl / LumiRail** | Gemelo digital 3D (Estación Niquía) para sistema PSD Metro de Medellín, RAMS EN 50126, Matriz de Conesa (+60) y luz disuasiva 460 nm | `Next.js` `R3F` `Three.js` `TS` | [PuertaControl](https://puertacontrol.vercel.app/) · [LumiRail](https://lumirail.vercel.app/) |
+| **Movilidad & 3D** | **PuertaControl / LumiRail** | Gemelo digital 3D (Estación Niquía) para sistema PSD Metro de Medellín, RAMS EN 50126, Matriz de Conesa (+60) y luz disuasiva 460 nm | `Next.js` `R3F` `Three.js` `TS` | [PuertaControl](https://puertacontrol.vercel.app/) |
 | **Movilidad & Datos** | **ACCA Proptech** | Analítica inmobiliaria y visualización geoespacial interactiva | `Next.js` `TypeScript` `Vercel` | [Demo en Vivo](https://v0-prop-tech-data-science-landing.vercel.app/) |
 | **Publicación I+D** | **Evasión de Obstáculos en Embarcaciones Autónomas** | Artículo científico arbitrado de autoría propia junto a docente UNAL sobre fusión multisensorial (5 sensores), Filtro de Kalman lineal, modelo dinámico Fossen 3 GDL y validación IEEE 1012-2016 | `Python` `Pygame` `NumPy` | [DOI: 10.25043/19098642.298](https://doi.org/10.25043/19098642.298) |
 | **Sostenibilidad** | **Vivero Cointanube** | Plataforma web y modelado 3D de infraestructura agrícola sostenible para 36 familias (Cabildo Indígena Cointanube, La Honda, Medellín) | `Web 3D` `Firebase` | [Demo en Vivo](https://semillero-cointanube.web.app/) |
